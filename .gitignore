@@ -23,6 +23,11 @@ Thumbs.db
 # ASP.NET / wwwroot build output
 **/wwwroot/
 
+# Migrations (Entity Framework Core)
+**/Migrations/
+**/Migrations/**
+VideoGameCatalog.API/Migrations/
+
 # Node / Angular client build artifacts
 VideoGameCatalog.Client/node_modules/
 VideoGameCatalog.Client/dist/
