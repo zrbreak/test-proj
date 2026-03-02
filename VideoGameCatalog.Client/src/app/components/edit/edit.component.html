@@ -1,0 +1,111 @@
+<div class="container mt-4">
+  <h1 class="mb-4">{{ isNew ? 'Add New Game' : 'Edit Game' }}</h1>
+
+  <div *ngIf="loading" class="alert alert-info">
+    {{ isNew ? 'Saving...' : 'Loading game...' }}
+  </div>
+
+  <div *ngIf="error" class="alert alert-danger">
+    {{ error }}
+  </div>
+
+  <div *ngIf="validationErrors.length > 0" class="alert alert-danger">
+    <ul class="mb-0">
+      <li *ngFor="let err of validationErrors">{{ err }}</li>
+    </ul>
+  </div>
+
+  <div *ngIf="!loading || !isNew" class="card">
+    <div class="card-body">
+      <form (ngSubmit)="save()" #gameForm="ngForm">
+        <div class="mb-3">
+          <label for="title" class="form-label">Title *</label>
+          <input
+            type="text"
+            class="form-control"
+            id="title"
+            name="title"
+            [(ngModel)]="game.title"
+            required
+            #title="ngModel">
+          <div *ngIf="title.invalid && title.touched" class="text-danger small">
+            Title is required.
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="publisher" class="form-label">Publisher *</label>
+          <input
+            type="text"
+            class="form-control"
+            id="publisher"
+            name="publisher"
+            [(ngModel)]="game.publisher"
+            required
+            #publisher="ngModel">
+          <div *ngIf="publisher.invalid && publisher.touched" class="text-danger small">
+            Publisher is required.
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="genre" class="form-label">Genre *</label>
+          <input
+            type="text"
+            class="form-control"
+            id="genre"
+            name="genre"
+            [(ngModel)]="game.genre"
+            required
+            #genre="ngModel">
+          <div *ngIf="genre.invalid && genre.touched" class="text-danger small">
+            Genre is required.
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="releaseYear" class="form-label">Release Year *</label>
+          <input
+            type="number"
+            class="form-control"
+            id="releaseYear"
+            name="releaseYear"
+            [(ngModel)]="game.releaseYear"
+            required
+            min="1950"
+            [max]="2030"
+            #releaseYear="ngModel">
+          <div *ngIf="releaseYear.invalid && releaseYear.touched" class="text-danger small">
+            Valid release year is required.
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="price" class="form-label">Price *</label>
+          <input
+            type="number"
+            class="form-control"
+            id="price"
+            name="price"
+            [(ngModel)]="game.price"
+            required
+            min="0"
+            step="0.01"
+            #price="ngModel">
+          <div *ngIf="price.invalid && price.touched" class="text-danger small">
+            Valid price is required.
+          </div>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-primary" [disabled]="loading">
+            {{ isNew ? 'Create' : 'Update' }}
+          </button>
+          <button type="button" class="btn btn-secondary" (click)="cancel()" [disabled]="loading">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

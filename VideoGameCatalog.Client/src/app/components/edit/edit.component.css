@@ -1,0 +1,7 @@
+.card {
+  max-width: 600px;
+}
+
+.d-flex.gap-2 {
+  gap: 0.5rem;
+}

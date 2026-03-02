@@ -1,0 +1,46 @@
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Visual Studio / Rider / IDE
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.idea/
+*.iml
+
+# Build outputs (global)
+**/bin/
+**/obj/
+
+# .NET artifacts
+*.exe
+*.dll
+*.pdb
+
+# ASP.NET / wwwroot build output
+**/wwwroot/
+
+# Node / Angular client build artifacts
+VideoGameCatalog.Client/node_modules/
+VideoGameCatalog.Client/dist/
+VideoGameCatalog.Client/.angular/
+VideoGameCatalog.Client/.cache/
+VideoGameCatalog.Client/build/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Test coverage
+coverage/
+
+# Misc
+*.env
+.env.*.local
+
